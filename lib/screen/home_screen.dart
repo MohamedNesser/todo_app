@@ -2,8 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:todoapp/screen/add_task.dart';
+import 'package:todoapp/screen/buttom_sheet_task/task_buttom_sheet.dart';
 import 'package:todoapp/screen/detailes_screen.dart';
-import 'package:todoapp/screen/task_view.dart';
+import 'package:todoapp/screen/task_screen/task_view.dart';
 
 
 class HomeScreen extends StatefulWidget {
@@ -45,7 +46,9 @@ class _HomeScreenState extends State<HomeScreen> {
             width: 4
           )
         ),
-        onPressed: (){},
+        onPressed: (){
+           addbuttomsheet();
+        },
         child: Icon(Icons.add,color: Colors.white,),
     ),
     bottomNavigationBar: BottomAppBar(
@@ -100,4 +103,13 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Widget>taps=[
     TaskView(),DetailesScreen()
   ];
+
+  void addbuttomsheet() {
+    showModalBottomSheet(
+
+        context: context,
+        builder:(context)=>TaskButtomSheet()
+    );
+
+  }
 }
