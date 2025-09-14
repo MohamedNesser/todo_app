@@ -34,8 +34,8 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                     decoration: InputDecoration(
                       hintText: 'title  your task'
                     ),
-                    validator:(text){
-                      if(text==null||text.isEmpty){
+                    validator:(texttitle){
+                      if(texttitle==null||texttitle.isEmpty){
                         return "please enter your title task";
                       }
                       return null;
@@ -45,11 +45,12 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                     height: 20,
                   ),
                   TextFormField(
-                    validator:(text){
-                      if(text==null||text.isEmpty){
+                    validator:(textcontent){
+                      if(textcontent==null||textcontent.isEmpty){
                         return"please enter your content task";
                       }
                       return null;
+
                     } ,
                     decoration: InputDecoration(
                         hintText: 'enter your task'
@@ -75,8 +76,8 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                     child: ElevatedButton(onPressed: (){
                       if (formKey.currentState?.validate()==true) {
 
-
                       }
+
                     },
                         child:Text("Add Task"),
                       style: ButtonStyle(
@@ -105,4 +106,6 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
 
   });
   }
+
 }
+
