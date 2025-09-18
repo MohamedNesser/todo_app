@@ -2,16 +2,20 @@
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
+
+import '../../app_provider/task_provider.dart';
 
 class ListDateTime extends StatelessWidget {
   const ListDateTime({super.key});
 
   @override
   Widget build(BuildContext context) {
+    var listtaskprovider=Provider.of<TaskProvider>(context);
     return    EasyDateTimeLine(
-      initialDate: DateTime.now(),
+      initialDate:listtaskprovider.selectdate  ,
       onDateChange: (selectedDate) {
-        //`selectedDate` the new date selected.
+         listtaskprovider.changeselectdate(selectedDate);
       },
       headerProps: const EasyHeaderProps(
         monthPickerType: MonthPickerType.switcher,

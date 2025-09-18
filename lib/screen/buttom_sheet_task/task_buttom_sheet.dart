@@ -2,6 +2,10 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:todoapp/app_provider/task_provider.dart';
+import 'package:todoapp/firestore/firebase_utils.dart';
+import 'package:todoapp/firestore/model_fire_store.dart';
 
 class TaskButtomSheet extends StatefulWidget {
 
@@ -12,9 +16,13 @@ class TaskButtomSheet extends StatefulWidget {
 class _TaskButtomSheetState extends State<TaskButtomSheet> {
   var formKey = GlobalKey<FormState>();
   var selecttime=DateTime.now();
+  // crate element to pass to firebase
+  String title='';
+  String desc='';
+late TaskProvider taskProvider;
   @override
   Widget build(BuildContext context) {
-
+    taskProvider=Provider.of<TaskProvider>(context);
     return Container(
       width: double.infinity,
       margin: EdgeInsets.all(12),
@@ -34,6 +42,9 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                     decoration: InputDecoration(
                       hintText: 'title  your task'
                     ),
+                    onChanged: (text){
+                      title=text;
+                    },
                     validator:(texttitle){
                       if(texttitle==null||texttitle.isEmpty){
                         return "please enter your title task";
@@ -45,6 +56,9 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                     height: 20,
                   ),
                   TextFormField(
+                    onChanged: (text){
+                      desc=text;
+                    },
                     validator:(textcontent){
                       if(textcontent==null||textcontent.isEmpty){
                         return"please enter your content task";
@@ -74,9 +88,9 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
                   ),
                   Center(
                     child: ElevatedButton(onPressed: (){
-                      if (formKey.currentState?.validate()==true) {
 
-                      }
+                      addtask();
+
 
                     },
                         child:Text("Add Task"),
@@ -105,6 +119,23 @@ class _TaskButtomSheetState extends State<TaskButtomSheet> {
   setState(() {
 
   });
+  }
+
+  void addtask() {
+
+    if (formKey.currentState?.validate()==true) {
+      Tasks task =Tasks(
+          title: title,
+          description: desc,
+          selectdatatime: selecttime
+      );
+      FirebaseUtils.addtaskstofireStore(task).
+      timeout(Duration(seconds: 2),onTimeout: (){
+        print("task add sacssefule");
+      });
+      taskProvider.getalltasksfromfirestore();
+      Navigator.pop(context);
+    }
   }
 
 }

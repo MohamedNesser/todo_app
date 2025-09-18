@@ -1,12 +1,16 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:todoapp/app_provider/task_provider.dart';
 import 'package:todoapp/screen/home_screen.dart';
 import 'package:todoapp/theme_app/theme_app.dart';
 
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  runApp(const MyApp());
+  runApp(ChangeNotifierProvider(
+      create: (context) => TaskProvider(),
+      child: const MyApp()));
 }
 
 class MyApp extends StatelessWidget {
